@@ -1,0 +1,17 @@
+import pyttsx3
+
+class TTS:
+    def __init__(self):
+        self.engine = pyttsx3.init()
+        self.rate = self.engine.getProperty('rate')
+        self.voices = self.engine.getProperty('voices')
+        self.engine.setProperty('rate', 130)
+        self.engine.setProperty('voice', self.voices[1].id)
+
+    def speak(self, text):
+        self.engine.say(text)
+        self.engine.runAndWait()
+
+if __name__ == '__main__':
+    tts = TTS()
+    tts.speak('Hello there, Welcome back!')

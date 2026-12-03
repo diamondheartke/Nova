@@ -62,7 +62,7 @@ class ResponseGenerator:
                 return True
 
     def play_music(self):
-        path = r'C:\Users\User\Desktop\songs\best'
+        path = r'C:\Users\User\Desktop\songs\all'
         music_list = os.listdir(path)
         music = random.choice(music_list)
         path = os.path.join(path, music)

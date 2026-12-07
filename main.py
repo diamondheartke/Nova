@@ -9,7 +9,7 @@ import time
 import pygame
 
 from modules.input_processor import InputProcessor
-from modules.response_generator import ResponseGenerator
+from modules.rule_response_generator import ResponseGenerator
 
 
 class ChatBot:

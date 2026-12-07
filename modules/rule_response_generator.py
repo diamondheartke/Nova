@@ -7,9 +7,8 @@ import re
 
 from modules.intent_processor import IntentProcessor
 
-class ResponseGenerator:
-    def __init__(self, mode='rule_based'):
-        self.mode = mode
+class RuleResponseGenerator:
+    def __init__(self):
         self.corpus = 'database/corpus/corpus.json'
         self.data = self.load_corpus()
         self.Intent = IntentProcessor()
@@ -186,7 +185,7 @@ class ResponseGenerator:
             
 
 if __name__ == '__main__':
-    resgen = ResponseGenerator()
+    resgen = RuleResponseGenerator()
     while True:
         u_input = input('You> ')
         res = resgen.rule_based(u_input.lower())

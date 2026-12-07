@@ -3,9 +3,9 @@ import os
 EXCLUDED_DIRS = {"__pycache__", "Lib", "Scripts", ".git", "nova"}
 EXCLUDED_FILES = {".env"}
 EXCLUDED_PATHS = {
-    os.path.normpath("soulnote/Lib"),
-    os.path.normpath("soulnote/Scripts"),
-    os.path.normpath("soulnote/.env"),
+    os.path.normpath("nova/Lib"),
+    os.path.normpath("nova/Scripts"),
+    os.path.normpath("nova/.env"),
 }
 
 def generate_tree(root=".", output="tree.txt"):

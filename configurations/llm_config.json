@@ -1,0 +1,11 @@
+{
+    "temperature": 1,
+    "top_p": 0.95,
+    "max_tokens": 16384,
+
+    "parallel_tool_calls": true,
+
+    "seed": 42,
+    "extra_body": { "chat_template_kwargs": { "enable_thinking": true } },
+    "stream": true
+}

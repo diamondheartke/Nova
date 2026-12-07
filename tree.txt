@@ -4,6 +4,7 @@
     help.txt
     main.py
     requirements.txt
+    settings.py
     test.py
     test_pyaudio.py
     tree.txt

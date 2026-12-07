@@ -1,90 +1,93 @@
-# main.py
 
 import json
-import pyttsx3
 import os
-import subprocess
-import time
-
-import pygame
+from pathlib import Path
 
 from modules.input_processor import InputProcessor
-from modules.rule_response_generator import ResponseGenerator
+from modules.tts import TTS
+
+from modules.response.rule_response_generator import RuleResponseGenerator
+from modules.response.llm_response_generator import LLMResponse
 
 
 class ChatBot:
+
     def __init__(self, name):
         self.name = name
-        print(f"{'-'*5} Loading {name} {'-'*5}")
+        print("{} Loading {} {}".format("-" * 5, name, "-" * 5))
+
         self.processor = InputProcessor()
-        self.resgen = ResponseGenerator()
+        self.resgen = self.response_type()
+        self.engine = TTS()
+
         self.username = self.load_username()
-        self.engine = pyttsx3.init()
-        self.res = None
 
-    def speak(self, text):
-        subprocess.run(f'python voice.py \"{text}\"')
-        pygame.mixer.init()
-        res = pygame.mixer.Sound(r'res.wav')
+    def response_type(self):
 
-        res.play()
-        while pygame.mixer.get_busy():
-            pygame.time.delay(100)
+        while True:
+            prompt = input("Use LLM API? (y|n): ").lower().strip()
 
-        os.remove('res.wav')
-        
+            if prompt == "y":
+                return LLMResponse()
+
+            elif prompt == "n":
+                return RuleResponseGenerator()
+
+            print("Invalid input. Please enter y or n.")
 
     def load_username(self):
-        with open('database/users/user_info.json', 'r', encoding='UTF-8') as f:
+
+        path = Path("database/users/user_info.json")
+
+        with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
-            return data['name']
+
+        return data["name"]
 
     def mainloop(self):
-        print('type \'q\' to quit and \'help\' for help')
+
+        print("Type 'q' to quit and 'help' for help")
+
         while True:
-            user_input = input('You> ')
-            text = self.processor.basic_processor(user_input)['cleaned_text']
-            res = self.resgen.rule_based(text)
-            self.res = res
-            if 'q' == text:
-                res = self.resgen.rule_based('goodbye')
-                print(f'Bot> {res}')
-                self.speak(res)
-    
-                break
-            elif res.startswith('\exit'):
-                res.replace('\exit', '').strip()
-                print(f'Bot> {res}')
-                break
-            print(f'Bot> {res}')
-            self.speak(res)
 
-if __name__ == '__main__':
-    import os
-    abstract_path = os.path.abspath(__name__)
-    basedir = os.path.split(abstract_path)
-    cwd = basedir[0]
-    os.chdir(cwd)
-    print('Currently working at:', os.getcwd())
-    
-    bot = ChatBot(name='Nova')
-    print(f'----- Welcome back {bot.username} -----')
-    bot.speak(f'Welcome back {bot.username}')
+            user_input = input("You> ")
+
+            text = self.processor.basic_processor(
+                user_input
+            )["cleaned_text"]
+
+            if text == "q":
+                res = self.resgen.generate("goodbye")
+                print("Bot>", res)
+                self.engine.speak(res)
+                break
+
+            res = self.resgen.generate(text)
+
+            # Handle explicit exit responses from the rule generator
+            if isinstance(res, str) and res.startswith("\\exit"):
+                res = res[len("\\exit"):].strip()
+
+                print("Bot>", res)
+                self.engine.speak(res)
+                break
+
+            print("Bot>", res)
+            self.engine.speak(res)
+
+
+if __name__ == "__main__":
+
+    os.chdir(Path(__file__).resolve().parent)
+
+    print("Currently working at:", os.getcwd())
+
+    bot = ChatBot(name="Nova")
+
+    print("----- Welcome back {} -----".format(bot.username))
+
+    bot.engine.speak(
+        "Welcome back {}".format(bot.username)
+    )
+
     bot.mainloop()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    

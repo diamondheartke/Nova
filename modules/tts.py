@@ -11,11 +11,8 @@ class TTS:
         self.engine.setProperty('voice', self.voices[1].id)
 
     def speak(self, text):
-        self.engine.stop()
         self.engine.say(text)
         self.engine.runAndWait()
-        self.engine.stop()
-        print(f"[DEBUG] Done! was executed. {text}")
 
 if __name__ == '__main__':
     tts = TTS()

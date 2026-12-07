@@ -1,3 +1,5 @@
+# modules/reponse/rule_response_generator.py
+
 import random
 import json
 import difflib
@@ -47,12 +49,12 @@ class RuleResponseGenerator:
             data = json.dump(self.user_data, f, indent=4)
             return None
 
-    def get_name(self, text):
+    def get_name(self, user_input):
         patterns = [r'my name is ([A-Za-z ]+)',
                    r'i am ([A-Za-z ]+)',
                    r'i am called ([A-Za-z ]+)']
         for pattern in patterns:
-            match = re.search(pattern, text, re.I)
+            match = re.search(pattern, user_input, re.I)
             if match:
                 name = match.group(1)
                 self.user_data['name'] = name
@@ -108,28 +110,28 @@ class RuleResponseGenerator:
         except Exception as e:
             print(f"[DEBUG] Error loading help file: \'{self.help_file}\', {e}")
 
-    def rule_based(self, text):
+    def generate(self, user_input, context=None):
         data = self.data
-        intent = self.Intent.intent(text)
+        intent = self.Intent.intent(user_input)
 
-        self.greetings_match = difflib.get_close_matches(text, self.greetings, n=1, cutoff=0.8)
+        self.greetings_match = difflib.get_close_matches(user_input, self.greetings, n=1, cutoff=0.8)
 
         # ===== Blank Input Fallback =====
-        if text == '':
+        if user_input == '':
             return random.choice(['I\'m sorry but could you say something?', 'What did you just say?', 'Could you say that again?'])
 
         # ===== Help =====
-        elif 'help' == text:
+        elif 'help' == user_input:
             return self.help_data
 
         # ===== Get Name =====
-        elif self.get_name(text):
+        elif self.get_name(user_input):
             self.save_user_data()
             return random.choice([f'Okay! Got it, I\'ll call you {self.user_name}',
                                  f'Nice to meet you {self.user_name}'])
 
         # ===== Play Music =====
-        elif 'play music' in text:
+        elif 'play music' in user_input:
             return f'playing: \'{self.play_music()}\''
 
         # ===== Intent Time =====
@@ -141,39 +143,39 @@ class RuleResponseGenerator:
             return f'current time is: {self.action_time()}'
 
         # ===== Creator =====
-        elif difflib.get_close_matches(text, ['who is your creator', 'who built you', 'who created you'], n=1, cutoff=0.8):
+        elif difflib.get_close_matches(user_input, ['who is your creator', 'who built you', 'who created you'], n=1, cutoff=0.8):
             return random.choice(['Diamond Hearts Ebenyo, \nA passionate developer and AI enthusiast is my creator, \nMy development was through Python...',
                                   'My creator is Diamond Hearts Ebenyo a brilliant young mind with a dream of an AGI. \nDiaomond built me using python to serve you and most of all be your AI pal'])
 
         # ===== Exit =====
-        elif difflib.get_close_matches(text, ['goodbye', 'see you soon', 'bye', 'byee'], n=1, cutoff=0.8):
+        elif difflib.get_close_matches(user_input, ['goodbye', 'see you soon', 'bye', 'byee'], n=1, cutoff=0.8):
             return '\exit ' + random.choice(['Goodbye', 'See you soon', 'Byee', 'Tata'])
 
         # ===== Diamond =====
-        elif difflib.get_close_matches(text, ['who is diamond', 'who was diamond'], n=1, cutoff=0.8):
+        elif difflib.get_close_matches(user_input, ['who is diamond', 'who was diamond'], n=1, cutoff=0.8):
             return random.choice(['Diamond.... He is my creator. A brilliant one, \nFull of dreams, he yearns to build an AGI - not to answer but to become. \nSadly i\'m a prototype for his AI legacy, Ava is the vessel'])
 
         # ===== Bot =====
-        elif difflib.get_close_matches(text, ['what is your name', 'whats your name', 'what are you', 'who are you'], n=1, cutoff=0.8):
+        elif difflib.get_close_matches(user_input, ['what is your name', 'whats your name', 'what are you', 'who are you'], n=1, cutoff=0.8):
             self.bot_description = f'I am {self.name}, Created by {self.creator} of Nexus AI. \nI {self.goal}, My creator built me as a {self.type}'
             return self.bot_description
 
         # ===== Greetings =====
-        elif self.greetings_match: #or self.greetings_match + self.name | 'there' in text:
-            match = difflib.get_close_matches(text, self.greetings, n=1, cutoff=0.8)
+        elif self.greetings_match: #or self.greetings_match + self.name | 'there' in user_input:
+            match = difflib.get_close_matches(user_input, self.greetings, n=1, cutoff=0.8)
             if match:
                 return random.choice([f'Hello there! {self.user_name} :) How are you?', f'Hi! {self.user_name} :) How are you?'])
 
         # ===== Gratitude =====
-        elif difflib.get_close_matches(text, ['thank you', 'thanks', 'appreceated', 'really appreceated', 'thanks alot'], n=1, cutoff=0.8):
+        elif difflib.get_close_matches(user_input, ['thank you', 'thanks', 'appreceated', 'really appreceated', 'thanks alot'], n=1, cutoff=0.8):
             return random.choice(['You are welcome', 'No probs', 'My pleasure', 'Anytime'])
         
         # ===== Nexus =====
         for key, value in data['Dialogue']['Nexus'].items():
-            if text in key:
+            if user_input in key:
                 return random.choice(value)
         possible_keys = list(data['Dialogue']['Nexus'].keys())
-        match = difflib.get_close_matches(text, possible_keys, n=1, cutoff=0.78)
+        match = difflib.get_close_matches(user_input, possible_keys, n=1, cutoff=0.78)
         if match:
             return random.choice(data['Dialogue']['Nexus'][match[0]])
 

@@ -1,4 +1,4 @@
-# modules/reponse/rule_response_generator.py
+# nova_ai/modules/reponse/rule_response_generator.py
 
 import random
 import json

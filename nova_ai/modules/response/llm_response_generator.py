@@ -1,10 +1,14 @@
-# modules/reponse/llm_response_generator.py
+# nova_ai/modules/reponse/llm_response_generator.py
 
 import os
 import json
 
-from settings import personality_path, llm_path
 from openai import OpenAI, APIConnectionError
+
+from pathlib import Path
+
+personality_path=r"C:\Users\User\Desktop\project\Nexusai\Nova\configurations\llm_config.json"
+llm_path=r"C:\Users\User\Desktop\project\Nexusai\Nova\configurations\personality_config.json"
 
 class LLMResponse:
     def __init__(self, model="nvidia/nemotron-3.5-super-vl-120b-a12b"):

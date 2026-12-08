@@ -15,7 +15,7 @@ class LLMResponse:
         self.model = model
         
         self.personality = personality_path
-        self.llm_config = llm_path
+        self.llm_config = self.load_json(llm_path)
 
         api_key = os.environ.get("NVIDIA_API_TOKEN")
 

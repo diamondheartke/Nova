@@ -7,7 +7,7 @@ import os
 import time
 import re
 
-from modules.intent_processor import IntentProcessor
+from nova_ai.modules.intent_processor import IntentProcessor
 
 class RuleResponseGenerator:
     def __init__(self):

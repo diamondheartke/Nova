@@ -1,5 +1,4 @@
 import pyttsx3
-import time
 
 class TTS:
     def __init__(self):

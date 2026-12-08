@@ -1,35 +1,25 @@
     .gitignore
     Nova.geany
-    git
-    help.txt
-    main.py
+    manage.py
     requirements.txt
-    settings.py
-    test.py
-    test_pyaudio.py
     tree.txt
     tree_gen.py
-    voice.py
 configurations/
     configurations\llm_config.json
     configurations\personality_config.json
-database/
-    database\res.wav
-database\bot/
-    database\bot\bot_info.json
-database\corpus/
-    database\corpus\corpus.json
-    database\corpus\create_corpus.py
-database\users/
-    database\users\auth.py
-    database\users\data.db
-    database\users\user_info.json
-    database\users\user_info.json.txt
-modules/
-    modules\input_processor.py
-    modules\intent_processor.py
-    modules\tts.py
-modules\response/
-    modules\response\llm_response_generator.py
-    modules\response\response_manager.py
-    modules\response\rule_response_generator.py
+nova_ai/
+    nova_ai\__init__.py
+    nova_ai\asgi.py
+    nova_ai\settings.py
+    nova_ai\urls.py
+    nova_ai\wsgi.py
+nova_ai\modules/
+    nova_ai\modules\input_processor.py
+    nova_ai\modules\intent_processor.py
+    nova_ai\modules\tts.py
+nova_ai\modules\memory/
+    nova_ai\modules\memory\memory.py
+nova_ai\modules\response/
+    nova_ai\modules\response\llm_response_generator.py
+    nova_ai\modules\response\response_manager.py
+    nova_ai\modules\response\rule_response_generator.py

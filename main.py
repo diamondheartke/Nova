@@ -10,30 +10,37 @@ class MainLoop:
         self.model = self.get_model()
 
     def get_model(self):
-        prompt = input("Do you want to use the NVDIA model?(Y|N): ").lower()
-        if prompt == "y":
-            return LLMResponse()
-        elif prompt=="n":
-            return RuleResponseGenerator()
-        else:
-            return RuleResponseGenerator()
+        while True:
+            prompt = input("Do you want to use the NVDIA model?(Y|N): ").lower()
+            if prompt == "y":
+                return LLMResponse()
+            elif prompt=="n":
+                return RuleResponseGenerator()
+            else:
+                return RuleResponseGenerator()
 
     def main(self):
+        conversation_history = []
+
         while True:
             user_input=input("You> ")
 
+            conversation_history.append({"role": "user", "content": user_input})
+
             if "\\exit" in user_input:
                 res = self.model.generate(user_input)
-                print("(byee... ) Nova>", res)
+                print("\n\n(byee... ) Nova>", res)
                 break
             
-            res = self.model.generate(user_input)
+            res = self.model.generate(user_input, context=conversation_history)
 
-            print("Nova> ", res)
+            conversation_history.append({"role": "assistant", "content": res})
+
+            print("\n\nNova> ", res)
 
 if __name__ == "__main__":
     
     print("-"*5, "Starting Nova", "-"*5)
     ml = MainLoop()
     ml.main()
-    print("-"*5, "Stopping Nova", "-"*5)
+    print("\n", "-"*5, "Stopping Nova", "-"*5)

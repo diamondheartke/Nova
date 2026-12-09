@@ -9,3 +9,9 @@ nova/
 # Django database
 db.sqlite3
 db.sqlite3-journal
+
+# Wakatime
+.wakatime-project
+
+# vs workspace
+Nova-workspace.code-workspace

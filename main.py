@@ -23,7 +23,7 @@ class MainLoop:
         conversation_history = []
 
         while True:
-            user_input=input("You> ")
+            user_input=input("\nYou> ")
 
             conversation_history.append({"role": "user", "content": user_input})
 

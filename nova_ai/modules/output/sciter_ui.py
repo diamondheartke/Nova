@@ -49,17 +49,8 @@ class UI:
 
         self.loaded = False
 
-    def load(self, html_file: str) -> None:
-        """Load an HTML file into the Sciter window."""
-
-        path = Path(html_file).resolve()
-
-        if not path.is_file():
-            raise FileNotFoundError(
-                "UI file not found: {}".format(path)
-            )
-
-        self.window.load_file(str(path))
+    def load(self, url: str) -> None:
+        self.window.load_url(url)
         self.loaded = True
 
     def run(self) -> None:

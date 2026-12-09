@@ -1,12 +1,25 @@
     .gitignore
+    .wakatime-project
+    Nova-workspace.code-workspace
     Nova.geany
+    db.sqlite3
+    heartbeat_test.py
+    main.py
     manage.py
     requirements.txt
+    run_tests.py
+    test.py
     tree.txt
     tree_gen.py
+bin/
+bin\logs/
+    bin\logs\tool_call_history.jsonl
 configurations/
     configurations\llm_config.json
     configurations\personality_config.json
+dependencies/
+dependencies\sciter/
+    dependencies\sciter\sciter.dll
 nova_ai/
     nova_ai\__init__.py
     nova_ai\asgi.py
@@ -14,12 +27,30 @@ nova_ai/
     nova_ai\urls.py
     nova_ai\wsgi.py
 nova_ai\modules/
+    nova_ai\modules\__init__.py
     nova_ai\modules\input_processor.py
     nova_ai\modules\intent_processor.py
     nova_ai\modules\tts.py
 nova_ai\modules\memory/
+    nova_ai\modules\memory\__init__.py
     nova_ai\modules\memory\memory.py
+nova_ai\modules\output/
+    nova_ai\modules\output\__init__.py
+    nova_ai\modules\output\sciter_ui.py
+    nova_ai\modules\output\terminal_ui.py
 nova_ai\modules\response/
+    nova_ai\modules\response\__init__.py
     nova_ai\modules\response\llm_response_generator.py
     nova_ai\modules\response\response_manager.py
     nova_ai\modules\response\rule_response_generator.py
+nova_ai\modules\tools/
+    nova_ai\modules\tools\tools.py
+    nova_ai\modules\tools\tools_config.json
+tests/
+tests\ui/
+tests\ui\sciter_test/
+    tests\ui\sciter_test\index.html
+utility/
+    utility\__init__.py
+    utility\functions.py
+    utility\paths.py

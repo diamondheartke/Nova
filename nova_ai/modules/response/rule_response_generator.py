@@ -7,18 +7,26 @@ import os
 import time
 import re
 
+from utility.paths import BASE_DIR
+
+CONFIG_DIR = BASE_DIR / "configurations"
+
+DATAFILE_PATH = CONFIG_DIR / "bot_info.json"
+USER_INFO_PATH = CONFIG_DIR / "user_info.json"
+CORPUS_PATH = CONFIG_DIR / "corpus.json"
+
 from nova_ai.modules.intent_processor import IntentProcessor
 
 class RuleResponseGenerator:
     def __init__(self):
-        self.corpus = 'database/corpus/corpus.json'
+        self.corpus = CORPUS_PATH
         self.data = self.load_corpus()
         self.Intent = IntentProcessor()
 
         self.greetings = ['hello', 'hi', 'hey', 'how are you', 'how have you been']
 
         # chatbot info
-        self.chatbot_datafile = 'database/bot/bot_info.json'
+        self.chatbot_datafile = DATAFILE_PATH
         self.chatbot_data = self.load_chatbot_data()
         self.name = self.chatbot_data['name']
         self.creator = self.chatbot_data['creator']
@@ -27,7 +35,7 @@ class RuleResponseGenerator:
         self.bot_description = ''
 
         # User Info
-        self.user_datafile = 'database/users/user_info.json'
+        self.user_datafile = USER_INFO_PATH
         self.user_data = self.load_user_data()
         self.user_name = self.user_data['name']
 
@@ -52,7 +60,10 @@ class RuleResponseGenerator:
     def get_name(self, user_input):
         patterns = [r'my name is ([A-Za-z ]+)',
                    r'i am ([A-Za-z ]+)',
-                   r'i am called ([A-Za-z ]+)']
+                   r'i am called ([A-Za-z ]+)',
+                   r'i\'m called ([A-Za-z ]+)',
+                   r'i\'m ([A-Za-z ]+)'
+                   ]
         for pattern in patterns:
             match = re.search(pattern, user_input, re.I)
             if match:

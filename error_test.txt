@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "function_test", line 1, in <module>
+    from nova_ai.modules.tools.tools import ToolsAccess
+  File "C:\Users\User\Desktop\project\Nexusai\Nova\nova_ai\modules\tools\tools.py", line 28, in <module>
+    class ToolsAccess:
+  File "C:\Users\User\Desktop\project\Nexusai\Nova\nova_ai\modules\tools\tools.py", line 191, in ToolsAccess
+    def search_ddg(query: str, max_results: int = 5, region: str = "wt-wt", timelimit: str = None) -> list[dict]:
+TypeError: 'type' object is not subscriptable
+
+
+------------------
+(program exited with code: 1)
+
+Press any key to continue . . .

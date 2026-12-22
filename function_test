@@ -1,0 +1,46 @@
+from nova_ai.modules.tools.tools import ToolsAccess
+
+tools = ToolsAccess()
+
+print(tools.tool_description)
+
+print("READ TEST.....")
+
+result = tools.execute(
+    "read_file",
+    {"path": "main.py"}
+)
+
+print(result)
+
+print("\n\n Black list test ready!!!! \n\n")
+
+tests = [
+    "main.py",
+    ".env",
+    ".env.local",
+    ".git/config",
+    ".ssh/id_rsa",
+    "secrets.json",
+    "configurations/llm_config.json",
+]
+
+for path in tests:
+
+    result = tools.read_file(path)
+
+    if result.startswith("[ERROR] Access denied"):
+        status = "BLOCKED"
+    elif result.startswith("[ERROR]"):
+        status = "ERROR"
+    else:
+        status = "ALLOWED"
+
+    print("{}: {}".format(status, path))
+    
+print("\n\n WEB SEARCH TEST..... \n\n")
+
+results = tools.search_ddg(query="Latest news in Kenya", max_results=5, region="Ke-en", timelimit="d")
+
+print(results)
+

@@ -1,0 +1,210 @@
+ {% extends "base.html" %} {% load static %} {% block title %}Nova — Personal Environment{% endblock %} {% block content %}
+
+<div class="nova-home">
+
+    <!-- Navigation -->
+    <header class="nova-header">
+
+        <a href="{% url 'home' %}" class="nova-brand">
+            <span class="brand-symbol">N</span>
+            <span>nova<span class="brand-period">.</span></span>
+        </a>
+
+        <nav class="main-navigation">
+            <a href="{% url 'home' %}" class="nav-link active">Home</a>
+            <a href="{% url 'chat' %}" class="nav-link">Conversations</a>
+            <span class="nav-link disabled">Memory</span>
+        </nav>
+
+        <div class="header-right">
+            <span class="local-indicator">
+                <span class="status-dot"></span> LOCAL INSTANCE
+            </span>
+
+            <div class="header-avatar">
+                {{ request.user.username|first|upper|default:"N" }}
+            </div>
+        </div>
+
+    </header>
+
+
+    <!-- Main stage -->
+    <main class="home-content">
+
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span> YOUR PERSONAL ENVIRONMENT
+                </div>
+
+                <h1>
+                    A mind<br> in <span>progress.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Good evening, {{ request.user.first_name|default:request.user.username|default:"there" }}. I'm here. Let's explore an idea, solve a problem, or build something new.
+                </p>
+
+                <a href="{% url 'chat' %}" class="enter-button">
+                    <span>Enter Nova</span>
+                    <span class="enter-arrow">↗</span>
+                </a>
+
+                <div class="hero-caption">
+                    <span>01</span>
+                    <span class="caption-line"></span> THINK · BUILD · REMEMBER
+                </div>
+
+            </div>
+
+
+            <!-- Abstract Nova identity -->
+            <div class="hero-visual">
+
+                <div class="orbital orbital-one"></div>
+                <div class="orbital orbital-two"></div>
+
+                <div class="nova-orb">
+
+                    <div class="orb-inner">
+                        <div class="orb-core">N</div>
+                    </div>
+
+                </div>
+
+                <div class="orb-caption">
+                    <span class="status-dot"></span> NOVA IS READY
+                </div>
+
+                <div class="orb-decoration">N / 01</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Capabilities -->
+        <section class="capabilities">
+
+            <div class="section-intro">
+                <span>YOUR ENVIRONMENT</span>
+                <span>01 — 04</span>
+            </div>
+
+            <div class="capability-list">
+
+                <a href="{% url 'chat' %}" class="capability">
+                    <span class="cap-number">01</span>
+
+                    <div class="cap-content">
+                        <h2>Conversation</h2>
+                        <p>Think through ideas and solve problems.</p>
+                    </div>
+
+                    <span class="cap-arrow">↗</span>
+                </a>
+
+
+                <div class="capability inactive">
+                    <span class="cap-number">02</span>
+
+                    <div class="cap-content">
+                        <h2>Memory</h2>
+                        <p>Preserve knowledge and retrieve context.</p>
+                    </div>
+
+                    <span class="cap-state">IN DEVELOPMENT</span>
+                </div>
+
+
+                <div class="capability inactive">
+                    <span class="cap-number">03</span>
+
+                    <div class="cap-content">
+                        <h2>Workspace</h2>
+                        <p>Projects, files and ongoing work.</p>
+                    </div>
+
+                    <span class="cap-state">PLANNED</span>
+                </div>
+
+
+                <div class="capability inactive">
+                    <span class="cap-number">04</span>
+
+                    <div class="cap-content">
+                        <h2>Configuration</h2>
+                        <p>Personality and system behaviour.</p>
+                    </div>
+
+                    <span class="cap-state">IN DEVELOPMENT</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent conversations -->
+        <section class="recent-section">
+
+            <div class="recent-heading">
+                <div>
+                    <span class="section-kicker">YOUR HISTORY</span>
+                    <h2>Recent thoughts.</h2>
+                </div>
+
+                <a href="{% url 'chat' %}" class="history-link">
+                    NEW CONVERSATION ↗
+                </a>
+            </div>
+
+
+            <div class="recent-list">
+
+                {% for conversation in recent_conversations %}
+
+                <a href="{% url 'conversation' conversation.conversation_uuid %}" class="recent-item">
+
+                    <span class="recent-marker">◈</span>
+
+                    <span class="recent-title">
+                            {{ conversation.title }}
+                        </span>
+
+                    <span class="recent-date">
+                            {{ conversation.updated_at|date:"M d · H:i" }}
+                        </span>
+
+                    <span class="recent-arrow">→</span>
+
+                </a>
+
+                {% empty %}
+
+                <div class="recent-empty">
+                    <span>Nothing here yet.</span>
+                    <p>Your conversations will appear here.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <footer class="home-footer">
+            <span>NOVA<span class="brand-period">.</span></span>
+            <span>AN ENVIRONMENT FOR THOUGHT AND CREATION</span>
+            <span>PERSONAL INSTANCE · 01</span>
+        </footer>
+
+    </main>
+
+</div>
+
+{% endblock %}

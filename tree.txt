@@ -22,10 +22,18 @@ dependencies\sciter/
     dependencies\sciter\sciter.dll
 nova_ai/
     nova_ai\__init__.py
+    nova_ai\admin.py
+    nova_ai\app.py
     nova_ai\asgi.py
+    nova_ai\forms.py
+    nova_ai\models.py
+    nova_ai\repositories.py
     nova_ai\settings.py
     nova_ai\urls.py
     nova_ai\wsgi.py
+nova_ai\migrations/
+    nova_ai\migrations\0001_initial.py
+    nova_ai\migrations\__init__.py
 nova_ai\modules/
     nova_ai\modules\__init__.py
     nova_ai\modules\input_processor.py
@@ -46,6 +54,14 @@ nova_ai\modules\response/
 nova_ai\modules\tools/
     nova_ai\modules\tools\tools.py
     nova_ai\modules\tools\tools_config.json
+static/
+static\css/
+    static\css\style.css
+static\js/
+    static\js\chat.js
+templates/
+    templates\base.html
+    templates\home.html
 tests/
 tests\ui/
 tests\ui\sciter_test/
@@ -54,3 +70,7 @@ utility/
     utility\__init__.py
     utility\functions.py
     utility\paths.py
+web/
+    web\__init__.py
+    web\urls.py
+    web\views.py

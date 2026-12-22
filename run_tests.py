@@ -1,5 +1,8 @@
 import importlib
 
+import urllib.request
+import urllib.error
+
 class Test:
     def __init__(self, test_type: object) -> None:
         self.test_type = test_type
@@ -53,9 +56,17 @@ class UITest:
     def run(self):
         ui_class = getattr(self.module, "UI")
 
-        ui=ui_class()
-        ui.render(self.test_path)
+        ui = ui_class()
 
+        url = "http://127.0.0.1:8000/"
+
+        print("[TEST] Loading Django page...")
+
+        ui.load(url)
+
+        print("[TEST] Document loaded:", ui.loaded)
+
+        ui.run()
 
 if __name__ == "__main__":
     available_test = {

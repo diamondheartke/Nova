@@ -1,20 +1,51 @@
 {
     "tools": [{
-        "type": "function",
-        "function": {
-            "name": "read_file",
-            "description": "Read the contents of a text file inside the Nova project workspace.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "path": {
-                        "type": "string",
-                        "description": "Path to the file to read."
-                    }
-                },
-                "required": ["path"],
-                "additionalProperties": false
+            "type": "function",
+            "function": {
+                "name": "read_file",
+                "description": "Read the contents of a text file inside the Nova project workspace.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "Path to the file to read."
+                        }
+                    },
+                    "required": ["path"],
+                    "additionalProperties": false
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "search_web",
+                "description": "Get relevant up-to-date information through a duck duck go server. Searches DuckDuckGo and returns a list of result dictionaries. timelimit options: 'd' (day), 'w' (week), 'm' (month), 'y' (year)",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "type": "string",
+                            "description": "query to look up for"
+                        },
+                        "max_results": {
+                            "type": "integer",
+                            "description": "maximum number of return results"
+                        },
+                        "region": {
+                            "type": "string",
+                            "description": "biases DuckDuckGo search results toward a specific country and language using a <country>-<language> code format"
+                        },
+                        "timelimit": {
+                            "type": "string",
+                            "description": "maximum number of return results"
+                        }
+                    },
+                    "required": ["query"],
+                    "additionalProperties": false
+                }
             }
         }
-    }]
+    ]
 }

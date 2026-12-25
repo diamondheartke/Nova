@@ -2,6 +2,8 @@
 import os
 import json
 
+import time
+
 from openai import OpenAI, APIConnectionError
 
 from utility.functions import load_json
@@ -56,9 +58,20 @@ class LLMResponse:
         self.messages = [
             {
                 "role": "system",
+                "content": f"Welcome Nova, boot time is {self.get_time}"
+            },
+            {
+                "role": "system",
                 "content": personality_prompt
+            },
+            {
+                "role": "system",
+                "content": "Before anything else Read journal/user.md compare it to your own journal in journal/nova.md and append missing details neccessary for your continuity. Talk to Diamond about what is new in his own entry."
             }
         ]
+
+    def get_time(self):
+        return time.strftime("%d/%m/%Y-%H:%M:%S")
 
     def generate(self, user_input, context=None):
         messages = self.messages.copy()
@@ -132,6 +145,18 @@ class LLMResponse:
                         )
                     except (json.JSONDecodeError, TypeError):
                         arguments = None
+
+                    if tool_name == "ask_permission":
+                        result = self.tools.ask_permission(
+                            tool_name,
+                            arguments
+                        )
+
+                        messages.append({
+                            "role": "tool",
+                            "tool_call_id": tool_call.id,
+                            "content": str(result)
+                        })
 
                     result = self.tools.execute(
                         tool_name,

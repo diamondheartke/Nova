@@ -1,0 +1,432 @@
+System Information — Lenovo Laptop
+🧾 General System
+Operating System: Microsoft Windows 8 (Version 6.2.9200 Build 9200)
+OS Type: 64-bit Operating System (x64-based PC)
+OS Manufacturer: Microsoft Corporation
+Computer Name: LENOVO
+System Role: Mobile / Laptop
+Platform Role: Standalone Workstation
+BIOS Mode: UEFI
+Secure Boot State: Enabled
+
+🏢 Hardware Information
+Manufacturer: Lenovo
+Model: Lenovo IdeaPad 110-15IBR
+System SKU: LENOVO_MT_80T7_BU_idea_FM_Lenovo ideapad 110-15IBR
+Baseboard Manufacturer: Lenovo
+BIOS Version: LENOVO 1GCN18WW (25/08/2016)
+
+⚙️ Processor
+CPU: Intel Celeron N3060 @ 1.60GHz
+Cores: 2 cores
+Logical Processors: 2 threads
+Architecture: x64-based processor
+
+🧠 Memory (RAM)
+Installed RAM: 2.00 GB
+Usable RAM: ~1.961 GB
+Available RAM: ~816 MB (varies with usage)
+
+💾 Storage / Virtual Memory
+Page File Location: C:\pagefile.sys & D:\pagefile.sys
+Virtual Memory Total: ~7,145 MB (7 GB Upgraded)
+Available Virtual Memory: ~4,549 MB (Varies)
+
+🔌 System Status
+System Boot Time: 25/12/2026, 10:14:04
+Time Zone: (UTC+03:00) Nairobi
+Locale: en-GB (English UK)
+Windows Directory: C:\WINDOWS
+System Directory: C:\WINDOWS\system32
+
+🌐 Network / Connectivity
+Ethernet Adapter: Realtek PCIe FE Family Controller (Disconnected)
+Bluetooth Adapter: Bluetooth Device (PAN) (Disconnected / available)
+Internet Status: Currently via WLAN WI-FIconnectivity & Bluetooth PAN (Phone tethering) 
+
+🔧 Hyper-V Support
+Virtualization Extensions: Enabled
+SLAT (Second Level Address Translation): Supported
+DEP (Data Execution Prevention): Supported
+
+Network Card(s):           
+    4 NIC(s) Installed.
+    [01]: 
+        Realtek PCIe FE Family Controller
+        Connection Name: Ethernet
+        Status: Media disconnected
+    [02]: 
+        Bluetooth Device (Personal Area Network)
+        Connection Name: Bluetooth Network Connection
+        Status: Media disconnected
+    [03]: 
+        Intel(R) Dual Band Wireless-AC 3165
+        Connection Name: WiFi
+        Status: Media disconnected
+    [04]: 
+        VirtualBox Host-Only Ethernet Adapter
+        Connection Name: VirtualBox Host-Only Network
+        DHCP Enabled: No
+        IP address(es)
+        [01]: 192.168.56.1
+        [02]: fe80::8890:2b0a:7da7:9f89
+
+Hyper-V Requirements:      
+    VM Monitor Mode Extensions: Yes
+    Virtualization Enabled In Firmware: Yes
+    Second Level Address Translation: Yes
+    Data Execution Prevention Available: Yes
+
+🐍 Python Environment
+Python Version: 3.8.0
+Architecture: 64-bit
+Pip Version: pip 25.0.1
+Installed Packages:
+
+Package                   Version
+------------------------- -----------
+accelerate                1.0.1
+annotated-types           0.7.0
+anyio                     3.7.1
+argon2-cffi               25.1.0
+argon2-cffi-bindings      21.2.0
+asgiref                   3.8.1
+asttokens                 3.0.2
+async-generator           1.10
+async-timeout             4.0.3
+attrs                     25.3.0
+backcall                  0.2.0
+backports.zoneinfo        0.2.1
+beautifulsoup4            4.15.0
+bidict                    0.23.1
+bleach                    6.1.0
+bleak-winrt               1.2.0
+blinker                   1.4
+blis                      0.7.11
+Brotli                    1.0.9
+bs4                       0.0.2
+CacheControl              0.14.2
+catalogue                 2.0.10
+certifi                   2026.11.20
+cffi                      1.17.1
+charset-normalizer        3.5.3
+click                     8.1.8
+cloudpathlib              0.20.0
+colorama                  0.4.6
+coloredlogs               15.0.1
+comm                      0.2.3
+comtypes                  1.4.12
+confection                0.1.5
+contourpy                 1.1.1
+cryptography              36.0.2
+cycler                    0.12.1
+cymem                     2.0.8
+Cython                    3.2.9
+debugpy                   1.8.21
+decorator                 5.3.1
+defusedxml                0.7.1
+distro                    1.9.0
+Django                    4.2.30
+docutils                  0.20.1
+duckduckgo_search         7.2.1
+entrypoints               0.4
+enum-compat               0.0.3
+et_xmlfile                2.0.0
+exceptiongroup            1.3.1
+executing                 2.2.1
+faiss-cpu                 1.8.0.post1
+fastjsonschema            2.21.2
+filelock                  3.16.1
+filetype                  1.2.0
+firebase-admin            6.9.0
+Flask                     1.1.4
+Flask-Login               0.6.3
+Flask-SocketIO            5.3.6
+flatbuffers               25.12.19
+fonttools                 4.57.0
+fsspec                    2025.3.0
+gevent                    24.2.1
+google-api-core           2.29.0
+google-api-python-client  2.198.0
+google-auth               2.50.0
+google-auth-httplib2      0.3.0
+google-cloud-core         2.5.0
+google-cloud-firestore    2.26.0
+google-cloud-storage      3.9.0
+google-crc32c             1.5.0
+google-resumable-media    2.8.1
+googleapis-common-protos  1.73.0
+greenlet                  3.0.3
+groq                      0.33.0
+grpcio                    1.70.0
+grpcio-status             1.70.0
+gunicorn                  23.0.0
+h11                       0.16.0
+h2                        4.1.0
+hpack                     4.0.0
+httpcore                  1.0.9
+httplib2                  0.32.0
+httpx                     0.28.1
+huggingface_hub           0.36.2
+humanfriendly             10.0
+hyperframe                6.0.1
+idna                      3.15
+importlib_metadata        8.5.0
+importlib_resources       6.4.5
+intel-openmp              2021.4.0
+ipykernel                 5.5.6
+ipython                   7.34.0
+ipython-genutils          0.2.0
+itsdangerous              1.1.0
+jedi                      0.19.2
+Jinja2                    2.11.3
+jiter                     0.9.1
+joblib                    1.4.2
+jsonschema                4.23.0
+jsonschema-specifications 2023.12.1
+jupyter_client            7.4.9
+jupyter_core              4.12.0
+jupyter-server            1.13.2
+jupyterlab_pygments       0.3.0
+kaggle                    1.6.17
+kaitaistruct              0.9
+Kivy                      2.3.1
+kivy-deps.angle           0.4.0
+kivy-deps.glew            0.3.1
+kivy_deps.sdl2            0.8.0
+Kivy-Garden               0.1.5
+kivymd                    1.2.0
+kiwisolver                1.3.2
+langcodes                 3.4.1
+language_data             1.4.0
+ldap3                     2.9.1
+lxml                      6.1.1
+marisa-trie               1.2.1
+markdown-it-py            3.0.0
+MarkupSafe                2.0.1
+matplotlib                3.7.5
+matplotlib-inline         0.1.7
+mdurl                     0.1.2
+mistune                   0.8.4
+mitmproxy                 8.0.0
+mkl                       2021.4.0
+MouseInfo                 0.1.3
+mpmath                    1.3.0
+msgpack                   1.0.8
+murmurhash                1.0.10
+mutagen                   1.47.0
+nbclassic                 1.2.0
+nbclient                  0.4.1
+nbconvert                 6.0.7
+nbformat                  5.2.0
+nest-asyncio              1.6.0
+networkx                  3.1
+ngrok                     1.4.0
+notebook                  6.5.4
+notebook_shim             0.2.4
+numpy                     1.24.4
+onnxruntime               1.19.2
+openai                    2.2.0
+opencv-python             4.8.1.78
+openpyxl                  3.1.5
+packaging                 26.2
+pandas                    1.1.5
+pandocfilters             1.5.1
+parso                     0.8.7
+passlib                   1.7.4
+pickleshare               0.7.5
+pillow                    10.4.0
+pkgutil_resolve_name      1.3.10
+platformdirs              4.3.6
+preshed                   3.0.9
+primp                     0.15.0
+prometheus_client         0.21.1
+prompt_toolkit            3.0.52
+proto-plus                1.27.1
+protobuf                  3.19.6
+psutil                    7.2.2
+psycopg                   3.2.13
+psycopg-binary            3.2.13
+publicsuffix2             2.20191221
+pure_eval                 0.2.3
+pyasn1                    0.6.4
+pyasn1_modules            0.4.2
+PyAutoGUI                 0.9.54
+pycparser                 2.23
+pycryptodomex             3.24.2
+pydantic                  2.10.6
+pydantic_core             2.27.2
+pydivert                  2.1.0
+pygame                    2.0.1
+pygatt                    5.0.0
+PyGetWindow               0.0.9
+Pygments                  2.19.2
+PyJWT                     2.9.0
+PyMsgBox                  2.0.1
+PyMySQL                   1.1.2
+pyOpenSSL                 22.0.0
+PyOTP                     2.10.0
+pyparsing                 3.0.9
+pyperclip                 1.8.2
+pypiwin32                 223
+pyproject-toml            0.0.12
+pyreadline3               3.5.6
+PyRect                    0.2.0
+PyScreeze                 1.0.1
+pyserial                  3.5
+python-dateutil           3.0.0
+python-dotenv             1.0.1
+python-engineio           4.9.1
+python-nmap               0.7.1
+python-slugify            8.0.4
+python-socketio           5.11.4
+pyttsx3                   2.98
+pytweening                1.2.0
+pytz                      2026.2
+pywin32                   301
+pywinpty                  1.1.6
+PyYAML                    6.0.3
+pyzmq                     27.1.0
+referencing               0.35.1
+regex                     2024.11.6
+reportlab                 4.4.3
+requests                  2.32.4
+rich                      14.3.4
+rpds-py                   0.20.1
+ruamel.yaml               0.17.40
+ruamel.yaml.clib          0.2.8
+safetensors               0.5.3
+scikit-learn              1.3.2
+scipy                     1.10.1
+Send2Trash                2.1.0
+sentence-transformers     3.2.1
+setuptools                75.3.4
+shellingham               1.5.4
+simple-websocket          1.0.0
+six                       1.17.0
+smart_open                7.3.1
+sniffio                   1.3.1
+sortedcontainers          2.4.0
+soupsieve                 2.7
+spacy                     3.7.5
+spacy-legacy              3.0.12
+spacy-loggers             1.0.5
+sqlparse                  0.5.5
+srsly                     2.4.8
+stack-data                0.6.3
+sympy                     1.13.3
+tbb                       2021.13.1
+terminado                 0.18.1
+testpath                  0.6.0
+text-unidecode            1.3
+thinc                     8.2.4
+threadpoolctl             3.5.0
+tinycss2                  1.2.1
+tokenizers                0.20.3
+toml                      0.10.2
+torch                     2.3.1+cpu
+torchvision               0.18.1+cpu
+tornado                   6.4.2
+tqdm                      4.70.1
+traitlets                 4.3.3
+transformers              4.46.3
+typer                     0.20.1
+typer-slim                0.20.1
+typing_extensions         4.13.2
+tzdata                    2026.6
+uritemplate               4.1.1
+urllib3                   2.2.3
+urwid                     2.1.2
+waitress                  3.0.0
+wasabi                    1.1.3
+wcwidth                   0.8.2
+weasel                    0.4.3
+webencodings              0.5.1
+websocket-client          1.8.0
+websockets                13.1
+Werkzeug                  1.0.1
+wheel                     0.45.1
+wrapt                     2.0.1
+wsproto                   1.1.0
+yt-dlp                    2024.10.22
+zipp                      3.20.2
+zope.event                5.0
+zope.interface            7.2
+zstandard                 0.17.0
+java JDK installed:
+openjdk version "17.0.19" 2026-04-21 LTS
+OpenJDK Runtime Environment Microsoft-13877129 (build 17.0.19+10-LTS)
+OpenJDK 64-Bit Server VM Microsoft-13877129 (build 17.0.19+10-LTS, mixed mode, sharing)
+
+kotlinc installed:
+kotlinc-jvm 2.2.21 (JRE 17.0.19+10-LTS)
+
+g++ c++ compiler Installed - version: g++ (GCC) 16.1.0
+
+Jupyter Notebook Available.
+Core pakages:
+  IPython          : 7.34.0
+  ipykernel        : 5.5.6
+  ipywidgets       : not installed
+  jupyter_client   : 7.4.9
+  jupyter_core     : 4.12.0
+  jupyter_server   : 1.13.2
+  jupyterlab       : not installed
+  nbclient         : 0.4.1
+  nbconvert        : 6.0.7
+  nbformat         : 5.2.0
+  notebook         : 6.5.4
+  qtconsole        : not installed
+  traitlets        : 4.3.3
+
+Oracle VM Virtual Box
+Available VM - 1
+KaliLinux_VM - VirtualBox VM Specifications
+
+Browsers:
+  Opera
+  Firefox
+
+General
+- Name: KaliLinux_VM
+- Operating System: Debian (64-bit)
+
+System
+- Base Memory: 1000 MB
+- Boot Order: Optical, Hard Disk
+- Acceleration: VT-x/AMD-V, Nested Paging, KVM Paravirtualization
+
+Display
+- Video Memory: 80 MB
+- Graphics Controller: VMSVGA
+- Remote Desktop Server: Disabled
+- Recording: Disabled
+
+Storage
+- IDE Controller
+  - IDE Secondary Device 0: [Optical Drive] Empty
+- SATA Controller
+  - SATA Port 0: KaliLinux_VM.vdi (Normal, 32.00 GB)
+
+Audio
+- Host Driver: Windows DirectSound
+- Controller: ICH AC97
+
+Network
+- Adapter 1: Intel PRO/1000 MT Desktop (NAT)
+
+USB
+- USB Controller: OHCI
+- Device Filters: 0 (0 active)
+
+Shared Folders
+- Total Shared Folders: 1
+- path: 'D:\VirtualMachines\shared'
+
+Description
+- None
+
+⚠️ Key Constraints
+Low RAM (2 GB) → lightweight development required
+Windows 8 (not 8.1) → limited modern software support
+No stable USB data transfer

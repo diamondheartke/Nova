@@ -1,0 +1,56 @@
+{
+    "tools": [{
+            "type": "function",
+            "function": {
+                "name": "list_directory",
+                "description": "Read the contents of a folder outside of the Nova project workspace.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "tool": {
+                            "type": "string",
+                            "description": "Path to the file to read."
+                        },
+                        "arguments": {
+                            "type": "string",
+                            "description": "Path to the file to read."
+                        },
+                        "reason": {
+                            "type": "string",
+                            "description": "Path to the file to read."
+                        }
+                    },
+                    "required": ["tool", "arguments", "reason"],
+                    "additionalProperties": false
+                }
+            }
+        },
+
+        {
+            "type": "function",
+            "function": {
+                "name": "write_file",
+                "description": "create or Write contents to a file outside or inside of the Nova project workspace.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "Path to the file to write or create."
+                        },
+                        "content": {
+                            "type": "string",
+                            "description": "The exact contents to write to the file. Placeholder is 'Placeholder file created'"
+                        },
+                        "encoding": {
+                            "type": "string",
+                            "description": "The file encoding of your choice. Default is utf-8"
+                        }
+                    },
+                    "required": ["path"],
+                    "additionalProperties": false
+                }
+            }
+        }
+    ]
+}

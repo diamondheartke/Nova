@@ -3,20 +3,26 @@
     Nova-workspace.code-workspace
     Nova.geany
     db.sqlite3
+    error_test.txt
+    function_test
     heartbeat_test.py
     main.py
     manage.py
+    random_func_text.py
     requirements.txt
     run_tests.py
     test.py
+    test_flag.txt
     tree.txt
     tree_gen.py
 bin/
 bin\logs/
     bin\logs\tool_call_history.jsonl
 configurations/
+    configurations\bot_info.json
     configurations\llm_config.json
     configurations\personality_config.json
+    configurations\user_info.json
 dependencies/
 dependencies\sciter/
     dependencies\sciter\sciter.dll

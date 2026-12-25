@@ -17,6 +17,103 @@
                 }
             }
         },
+
+        {
+            "type": "function",
+            "function": {
+                "name": "list_directory",
+                "description": "Read the contents of a folder inside the Nova project workspace.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "Path to the file to read."
+                        },
+                        "permission": {
+                            "type": "boolean",
+                            "description": "requests access to restricted directories and files. Default False"
+                        }
+                    },
+                    "required": ["path"],
+                    "additionalProperties": false
+                }
+            }
+        },
+
+        {
+            "type": "function",
+            "function": {
+                "name": "write_journal_entry",
+                "description": "Write down your experiences, tasks and memories worth remembering",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "entry": {
+                            "type": "string",
+                            "description": "The exact content for your diary|journal."
+                        },
+                        "timestamp": {
+                            "type": "boolean",
+                            "description": "When true writes a timestamp after your entry and signs your name 'Nova'"
+                        }
+                    },
+                    "required": ["entry"],
+                    "additionalProperties": false
+                }
+            }
+        },
+
+        {
+            "type": "function",
+            "function": {
+                "name": "ask_permission",
+                "description": "Asks user to grant permission to use unrestricted tools",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "tool": {
+                            "type": "string",
+                            "description": "Path to the file to read."
+                        },
+                        "arguments": {
+                            "type": "string",
+                            "description": "Path to the file to read."
+                        },
+                        "reason": {
+                            "type": "string",
+                            "description": "Path to the file to read."
+                        }
+                    },
+                    "required": ["tool", "arguments", "reason"],
+                    "additionalProperties": false
+                }
+            }
+        },
+
+        {
+            "type": "function",
+            "function": {
+                "name": "execute_terminal",
+                "description": "Execute shell commands with user's permission",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "command": {
+                            "type": "string",
+                            "description": "Command to execute"
+                        },
+                        "flags": {
+                            "type": "list",
+                            "description": "Additional arguments to go with the command"
+                        }
+                    },
+                    "required": ["command"],
+                    "additionalProperties": false
+                }
+            }
+        },
+
         {
             "type": "function",
             "function": {

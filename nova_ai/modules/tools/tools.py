@@ -10,6 +10,8 @@ import uuid
 import time
 from datetime import datetime
 
+import subprocess
+
 from pathlib import Path
 
 from utility.functions import load_json
@@ -20,12 +22,18 @@ from html.parser import HTMLParser
 import urllib.parse
 import urllib.request
 
+from security.permission import ask_permission
+
 LOG_DIR = BASE_DIR / "bin" / "logs"
 LOG_PATH = LOG_DIR / "tool_call_history.jsonl"
 
 
 TOOL_CONFIG_PATH = (
 	BASE_DIR / "nova_ai" / "modules" / "tools" / "tools_config.json"
+)
+
+SPECIAL_TOOL_CONFIG_PATH = (
+	BASE_DIR / "nova_ai" / "modules" / "tools" / "special_tools_config.json"
 )
 
 
@@ -39,8 +47,10 @@ class ToolsAccess:
 		".config",
 		".venv",
 		"venv",
+		"nova"
 		"__pycache__",
 		"node_modules",
+		"security"
 	}
 
 	# Explicitly blocked filenames.
@@ -55,6 +65,7 @@ class ToolsAccess:
 		"id_rsa",
 		"id_ed25519",
 		"tool_call_history.jsonl",
+		"nova_test_json_file.json", # Not intended only for testing purposes
 	}
 
 	# Filename patterns for sensitive files.
@@ -85,16 +96,23 @@ class ToolsAccess:
 		".ppk",
 	}
 
-	MAX_FILE_SIZE = 2_000_000  # 1 MB
+	MAX_FILE_SIZE = 2_000_000  # 2 MB
 
 	def __init__(self):
 
 		config = load_json(TOOL_CONFIG_PATH)
+		self.special_config = load_json(SPECIAL_TOOL_CONFIG_PATH)
+
+		self.ask_permission = ask_permission
 
 		self.tool_description = config["tools"]
 
 		self.available_tools = {
-			"read_file": self.read_file
+			"read_file": self.read_file,
+			"list_directory": self.list_directory,
+			"list_speacial_tools": self.list_speacial_tools,
+			"write_journal_entry": self.write_journal_entry,
+			"execute_terminal": self.execute_terminal
 		}
 
 	
@@ -156,7 +174,8 @@ class ToolsAccess:
 			"arguments": self._sanitize_arguments(arguments),
 			"status": status,
 			"duration_ms": duration_ms,
-			"error": error
+			"error": error,
+			"type": "normal"
 		}
 
 		with open(LOG_PATH, "a", encoding="utf-8") as log_file:
@@ -192,11 +211,10 @@ class ToolsAccess:
 
 		return False
 		
-	def search_ddg(self, query: str, max_results: int = 5, region: str = "wt-wt", timelimit: str = None) -> list[dict]:
-		"""
-		Searches DuckDuckGo and returns a list of result dictionaries.
-		timelimit options: 'd' (day), 'w' (week), 'm' (month), 'y' (year)
-		"""
+	"""def search_ddg(self, query: str, max_results: int = 5, region: str = "wt-wt", timelimit: str = None) -> list[dict]:
+
+		#Searches DuckDuckGo and returns a list of result dictionaries.
+		#timelimit options: 'd' (day), 'w' (week), 'm' (month), 'y' (year)
 		backends = ("api", "html", "lite")
 		last_error = None
 		try:
@@ -217,13 +235,38 @@ class ToolsAccess:
 				last_error = f"{type(e).__name__}: {e}"
 				print(f"Unexpected search error: {e}")
 					
-		return [{"error": last_error or "No results returned."}]
+		return [{"error": last_error or "No results returned."}]"""
+	
+	def speacial_read(self, path):
+		try:
+			requested_path = Path(path).resolve()
+			if requested_path.stat().st_size > self.MAX_FILE_SIZE:
+					return "[ERROR] File exceeds the 2 MB reading limit."
 
-	def read_file(self, path):
+			with open(requested_path, "r", encoding="utf-8") as f:
+				print("[DEBUG] Executing speacial read")
+				return f.read()
+			
+		except Exception as e:
+			return "[ERROR] Failed to read file: {}".format(e)
+
+	def list_speacial_tools(self) -> None:
+		return self.special_config["tools"]
+
+	def read_file(self, path, permission=False) -> str:
 
 		try:
-
 			requested_path = Path(path)
+
+			if permission:
+				path_split = os.path.split(requested_path)
+				permit = input(f"[Permission request] Diamond Nova has raised a permission request to read {path_split[1]} located in {path_split[0]}. Do you permit(Y|N): ").lower().strip()
+				if permit == "y":
+					print("[DEBUG] using special read!")
+					return self.speacial_read(requested_path)
+				else:
+					reason = input("Alright then, enter the reason for denial: ")
+					return f"[ERROR] Access denied: Diamond denied your request to read the file, reason: {reason}"
 
 			if not requested_path.is_absolute():
 				requested_path = BASE_DIR / requested_path
@@ -249,7 +292,7 @@ class ToolsAccess:
 
 			# File-size restriction.
 			if requested_path.stat().st_size > self.MAX_FILE_SIZE:
-				return "[ERROR] File exceeds the 1 MB reading limit."
+				return "[ERROR] File exceeds the 2 MB reading limit."
 
 			with open(requested_path, "r", encoding="utf-8") as f:
 				return f.read()
@@ -259,7 +302,58 @@ class ToolsAccess:
 
 		except Exception as e:
 			return "[ERROR] Failed to read file: {}".format(e)
+	
 
+	def list_directory(self, path="root") -> list: 
+		"""Lists the specified directory and returns. By default displays the Nova workspace"""
+		allowed_root = BASE_DIR.resolve()
+
+		if path == "root":
+			return os.listdir(BASE_DIR.resolve())
+		
+		requested_path = Path(path).resolve()
+		
+		if path != os.path.normcase(str(allowed_root)):
+			return "[ERROR] Access denied: outside workspace. User denied access, No permission granted"
+
+		# Blacklist verification.
+		if self.is_blocked(requested_path):
+			return "[ERROR] Access denied: restricted file or directory."
+
+		if not requested_path.is_file():
+			return "[ERROR] Folder does not exist. User denied access, No permission granted"
+
+		return os.listdir(Path(path).resolve())
+	
+	def write_journal_entry(self, entry: str, timestamp=False) -> None: 
+		try:
+			with open("journal/nova.md", "+a") as f:
+				if timestamp:
+					f.write(f"{entry}\n\n Nova - TimeStamp: {datetime.utcnow().isoformat() + 'Z'}")
+				f.write(entry)
+				return "Success! Written entry to diary"
+		except Exception as e:
+			return f"[ERROR] Failed to write an entry {e}"
+
+	def execute_terminal(self, command: str, flags: list):
+		try:
+			#allowed = False
+			run = True
+			while run:
+				#if not allowed:
+					#return "Permission request sent. Waiting for user's approval!"
+				permit = input(f"Do you wish to allow Nova to run {command} with flags: {flags} (Y|N): ").lower().strip()
+				if permit == "y":
+					chain = ["title", "Nova-Execution", "&&", command].extend(flags)
+					result = subprocess.run(chain, check=True, text=True)
+					return result
+				else:
+					reason = input("Reason to cancel shell execution: ")
+					run=False
+					return f"[ERROR] Access denied: User denied approval. Reason: {reason}"
+		except Exception as e:
+			print("Flags: ", type(flags))
+			return f"[ERROR] Failed to execute shell command {e}"
 	
 	def execute(self, name, arguments):
 		call_id = str(uuid.uuid4())

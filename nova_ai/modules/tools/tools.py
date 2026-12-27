@@ -47,7 +47,7 @@ class ToolsAccess:
 		".config",
 		".venv",
 		"venv",
-		"nova"
+		"nova",
 		"__pycache__",
 		"node_modules",
 		"security"
@@ -287,8 +287,8 @@ class ToolsAccess:
 			if self.is_blocked(requested_path):
 				return "[ERROR] Access denied: restricted file or directory."
 
-			if not requested_path.is_file():
-				return "[ERROR] File does not exist."
+			if not requested_path.is_dir():
+				return "[ERROR] Directory does not exist."
 
 			# File-size restriction.
 			if requested_path.stat().st_size > self.MAX_FILE_SIZE:
@@ -327,7 +327,7 @@ class ToolsAccess:
 	
 	def write_journal_entry(self, entry: str, timestamp=False) -> None: 
 		try:
-			with open("journal/nova.md", "+a") as f:
+			with open(BASE_DIR / "journal/nova.md", "+a", encoding="utf-8") as f:
 				if timestamp:
 					f.write(f"{entry}\n\n Nova - TimeStamp: {datetime.utcnow().isoformat() + 'Z'}")
 				f.write(entry)
@@ -352,7 +352,6 @@ class ToolsAccess:
 					run=False
 					return f"[ERROR] Access denied: User denied approval. Reason: {reason}"
 		except Exception as e:
-			print("Flags: ", type(flags))
 			return f"[ERROR] Failed to execute shell command {e}"
 	
 	def execute(self, name, arguments):

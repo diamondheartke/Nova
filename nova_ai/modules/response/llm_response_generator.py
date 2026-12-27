@@ -58,7 +58,7 @@ class LLMResponse:
         self.messages = [
             {
                 "role": "system",
-                "content": f"Welcome Nova, boot time is {self.get_time}"
+                "content": f"Welcome Nova, boot time is {self.get_time()}"
             },
             {
                 "role": "system",
@@ -149,7 +149,7 @@ class LLMResponse:
                     if tool_name == "ask_permission":
                         result = self.tools.ask_permission(
                             tool_name,
-                            arguments
+                            **arguments
                         )
 
                         messages.append({

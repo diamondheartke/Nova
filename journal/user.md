@@ -4,7 +4,7 @@
 ### Role: Developer
 
 ## Entry 01: Friday December 25th
-I figured I'd go through the restrictions i'd put place on Nova's tool access and I figured it wouldn't make her useful, rather much of a *chatbot* than an *agent*.
+I figured I'd go through the restrictions I'd put place on Nova's tool access and I figured it wouldn't make her useful, rather much of a *ChatBot* than an *agent*.
 
 The other day I tried making her my read-answer bot with internet access through DuckDuckgo search but that didn't go well after my I found out that the version 1.7.1 was obsolete and they have dropped support in honour of DDG.
 
@@ -51,6 +51,25 @@ All in all today was busy and through it all I'll need a good night sleep. Till 
 
 Diamond Heart Ebenyo - *From silence comes clarity*
 
-**Project Nova**: Fragements Of a Digital Mind
+**Project Nova**: Fragments Of a Digital Mind
 
 **TimeStamp**: 12/25/2026 11:27:48 PM 
+
+
+## Entry 02: Saturday December 26th
+
+Today I tested Nova and I hate to admit. I guess a controlled test doesn't reveal much of what real world deployment unfolds.
+
+To start of, I got unintended behaviours when Nova was using the tools: I forgot to include one tool in the configuration JSON and the descriptions on how to use the tools weren't all that clear for her and a result she failed to use a tool correctly or failed to use it completely.
+
+Out of all that, I figured why not have someone else read my code base and explain the weired behaviours and look for loop holes in the workflow and yes you guessed it. I asked ChatGPT to review the codes and brought up a pretty good amount of bugs and recommendations.
+
+With all the bugs and fixes in mind I guess I'll work on them right away first thing tomorrow.
+
+> *"Every flame begins with a spark"* and yours has just started. **Light up the night quiet one, the world needs it**.
+
+**Project Nova**: A space within - dream towards AGI
+
+**TimeStamp**: 12/27/2026 12:15:27 AM 
+
+"hang on tight, you'll gonna need it ;)"

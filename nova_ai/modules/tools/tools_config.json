@@ -10,9 +10,27 @@
                         "path": {
                             "type": "string",
                             "description": "Path to the file to read."
+                        },
+                        "permission": {
+                            "type": "string",
+                            "description": "Asks for permission to read restricted files and blocked directories"
                         }
                     },
                     "required": ["path"],
+                    "additionalProperties": false
+                }
+            }
+        },
+
+        {
+            "type": "function",
+            "function": {
+                "name": "list_speacial_tools",
+                "description": "List's special tools to execute through ask_permission",
+                "parameters": {
+                    "type": "object",
+                    "properties": {},
+                    "required": [],
                     "additionalProperties": false
                 }
             }
@@ -28,7 +46,7 @@
                     "properties": {
                         "path": {
                             "type": "string",
-                            "description": "Path to the file to read."
+                            "description": "Path to the file to read. By default it's root and it displays the base directory for nova worksapce"
                         },
                         "permission": {
                             "type": "boolean",

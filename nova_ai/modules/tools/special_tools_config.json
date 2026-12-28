@@ -2,49 +2,88 @@
     "tools": [{
             "type": "function",
             "function": {
-                "name": "list_directory",
-                "description": "Read the contents of a folder outside of the Nova project workspace.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "tool": {
-                            "type": "string",
-                            "description": "Path to the file to read."
-                        },
-                        "arguments": {
-                            "type": "string",
-                            "description": "Path to the file to read."
-                        },
-                        "reason": {
-                            "type": "string",
-                            "description": "Path to the file to read."
-                        }
-                    },
-                    "required": ["tool", "arguments", "reason"],
-                    "additionalProperties": false
-                }
-            }
-        },
-
-        {
-            "type": "function",
-            "function": {
                 "name": "write_file",
-                "description": "create or Write contents to a file outside or inside of the Nova project workspace.",
+                "description": "Create a new text file or replace the contents of an existing file. USE THIS TOOL when the user requests file creation or modification and the requested changes cannot be made through another approved operation. PATH RULES: Supply the intended file path explicitly. Never assume a file should be overwritten. If the target exists, determine whether replacing it is intended. CONTENT RULES: Supply the complete intended file contents, not a description of what should be written. SECURITY: This is a privileged operation. It requires user authorization before writing. Approval is not implied by the user's general request to work on a project. Never write credentials, secrets, private keys or other protected material. A denied request must not be retried without a new authorization.",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "path": {
                             "type": "string",
-                            "description": "Path to the file to write or create."
+                            "description": "Destination file path. Use a workspace-relative path where possible. Absolute paths outside the workspace require explicit authorization."
                         },
                         "content": {
                             "type": "string",
-                            "description": "The exact contents to write to the file. Placeholder is 'Placeholder file created'"
+                            "description": "Exact text content to write. Do not use placeholder content unless the user explicitly requests a placeholder."
                         },
                         "encoding": {
                             "type": "string",
-                            "description": "The file encoding of your choice. Default is utf-8"
+                            "enum": ["utf-8"],
+                            "description": "Text encoding. Currently only UTF-8 is supported."
+                        }
+                    },
+                    "required": ["path", "content"],
+                    "additionalProperties": false
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "execute_terminal",
+                "description": "Execute a specific operating-system command with its arguments. USE THIS TOOL only when a task genuinely requires an external process, such as running tests, checking installed software, or executing a build command. ARGUMENT RULES: Supply the executable separately from its arguments. Do not combine commands using shell operators, pipes, redirection, command substitution or shell scripts. Do not use this tool as a substitute for reading or writing ordinary project files. SECURITY: Every execution requires the configured authorization policy. The command, arguments, working directory and expected effects must be presented to the user for approval when required. Approval of one command does not authorize other commands. Execution is restricted by the host's command policy and timeout. If a command fails, report its exit status and available error output rather than repeatedly executing it.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "command": {
+                            "type": "string",
+                            "description": "Executable name or approved executable path, such as 'python' or 'git'. This must not contain an entire shell command."
+                        },
+                        "args": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "Individual command-line arguments in execution order. Use an empty array when there are no arguments."
+                        },
+                        "working_directory": {
+                            "type": "string",
+                            "description": "Workspace-relative working directory. Defaults to the workspace root."
+                        }
+                    },
+                    "required": ["command", "args"],
+                    "additionalProperties": false
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "read_external_file",
+                "description": "Read a text file located outside Nova's project workspace. USE THIS TOOL only when the required information cannot be obtained through read_file and the user has authorized access to the requested external location. Specify the exact path. This tool does not grant unrestricted access to the computer. Protected files, credentials, secrets and inaccessible locations remain prohibited. User approval is required before access and the actual filesystem policy must independently enforce the approved scope.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "Exact absolute path to the external text file."
+                        }
+                    },
+                    "required": ["path"],
+                    "additionalProperties": false
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "list_external_directory",
+                "description": "List entries in a directory outside Nova's project workspace. USE THIS TOOL only when the user has authorized inspection of the specified external directory. Provide the exact absolute directory path. This tool does not read file contents or authorize access to other directories. Access must remain confined to the approved directory scope.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "Exact absolute path to the external directory to inspect."
                         }
                     },
                     "required": ["path"],

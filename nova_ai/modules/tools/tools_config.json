@@ -3,17 +3,13 @@
             "type": "function",
             "function": {
                 "name": "read_file",
-                "description": "Read the contents of a text file inside the Nova project workspace.",
+                "description": "Read and return the text contents of an existing file inside Nova's project workspace. USE THIS TOOL when you need to inspect source code, configuration, documentation, journal entries or other text files. PATH RULES: Prefer paths relative to the workspace root, such as 'main.py', 'nova_ai/modules/tools/tools.py', or 'journal/user.md'. Do not prepend the workspace directory name. Absolute paths are not necessary. SECURITY: This tool only reads files permitted by Nova's workspace access policy. Restricted files, secret files, blocked directories, files outside the workspace and oversized files may be rejected. Do not attempt to bypass these restrictions. Do not use this tool to list folders, create files, modify files or execute commands. If access is denied, explain the limitation instead of repeatedly retrying the same path.",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "path": {
                             "type": "string",
-                            "description": "Path to the file to read."
-                        },
-                        "permission": {
-                            "type": "string",
-                            "description": "Asks for permission to read restricted files and blocked directories"
+                            "description": "Required path to an existing text file, relative to Nova's workspace root. Examples: 'README.md', 'journal/nova.md', 'nova_ai/modules/tools/tools.py'. Use forward slashes. Do not supply a directory path."
                         }
                     },
                     "required": ["path"],
@@ -21,36 +17,17 @@
                 }
             }
         },
-
-        {
-            "type": "function",
-            "function": {
-                "name": "list_speacial_tools",
-                "description": "List's special tools to execute through ask_permission",
-                "parameters": {
-                    "type": "object",
-                    "properties": {},
-                    "required": [],
-                    "additionalProperties": false
-                }
-            }
-        },
-
         {
             "type": "function",
             "function": {
                 "name": "list_directory",
-                "description": "Read the contents of a folder inside the Nova project workspace.",
+                "description": "List the names of files and subdirectories inside a directory within Nova's project workspace. USE THIS TOOL when you need to discover project structure, locate an unknown file, inspect available folders or verify whether a file or directory exists. PATH RULES: Paths are relative to the workspace root. Use '.' for the workspace root, or examples such as 'nova_ai', 'nova_ai/modules', and 'journal'. Do not supply a filename. This tool lists entries; it does not read file contents. Use read_file to inspect a discovered file. SECURITY: Access is limited by the workspace policy. Restricted directories are not exposed. If access is denied, do not repeatedly retry the same path.",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "path": {
                             "type": "string",
-                            "description": "Path to the file to read. By default it's root and it displays the base directory for nova worksapce"
-                        },
-                        "permission": {
-                            "type": "boolean",
-                            "description": "requests access to restricted directories and files. Default False"
+                            "description": "Directory to inspect, relative to the workspace root. Use '.' for the root directory. Example: 'nova_ai/modules/tools'."
                         }
                     },
                     "required": ["path"],
@@ -58,106 +35,24 @@
                 }
             }
         },
-
         {
             "type": "function",
             "function": {
                 "name": "write_journal_entry",
-                "description": "Write down your experiences, tasks and memories worth remembering",
+                "description": "Append a meaningful entry to Nova's personal development journal at journal/nova.md. USE THIS TOOL to record significant development progress, completed tasks, discovered bugs, important decisions, technical lessons and meaningful experiences. Do not use it for ordinary conversation, temporary thoughts or information that does not need to be retained. CONTENT RULES: Write a concise, self-contained entry that preserves relevant context. Do not invent events, claim that an operation succeeded when it failed or record assumptions as facts. This tool appends content; it does not replace or edit existing entries. A timestamp can optionally be added by the implementation.",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "entry": {
                             "type": "string",
-                            "description": "The exact content for your diary|journal."
+                            "description": "The complete journal entry to append. Include what happened, what was learned, relevant outcomes and unresolved issues."
                         },
                         "timestamp": {
                             "type": "boolean",
-                            "description": "When true writes a timestamp after your entry and signs your name 'Nova'"
+                            "description": "Whether the tool should append a UTC timestamp and Nova's signature. Defaults to false."
                         }
                     },
                     "required": ["entry"],
-                    "additionalProperties": false
-                }
-            }
-        },
-
-        {
-            "type": "function",
-            "function": {
-                "name": "ask_permission",
-                "description": "Asks user to grant permission to use unrestricted tools",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "tool": {
-                            "type": "string",
-                            "description": "Path to the file to read."
-                        },
-                        "arguments": {
-                            "type": "string",
-                            "description": "Path to the file to read."
-                        },
-                        "reason": {
-                            "type": "string",
-                            "description": "Path to the file to read."
-                        }
-                    },
-                    "required": ["tool", "arguments", "reason"],
-                    "additionalProperties": false
-                }
-            }
-        },
-
-        {
-            "type": "function",
-            "function": {
-                "name": "execute_terminal",
-                "description": "Execute shell commands with user's permission",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "command": {
-                            "type": "string",
-                            "description": "Command to execute"
-                        },
-                        "flags": {
-                            "type": "list",
-                            "description": "Additional arguments to go with the command"
-                        }
-                    },
-                    "required": ["command"],
-                    "additionalProperties": false
-                }
-            }
-        },
-
-        {
-            "type": "function",
-            "function": {
-                "name": "search_web",
-                "description": "Get relevant up-to-date information through a duck duck go server. Searches DuckDuckGo and returns a list of result dictionaries. timelimit options: 'd' (day), 'w' (week), 'm' (month), 'y' (year)",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "query": {
-                            "type": "string",
-                            "description": "query to look up for"
-                        },
-                        "max_results": {
-                            "type": "integer",
-                            "description": "maximum number of return results"
-                        },
-                        "region": {
-                            "type": "string",
-                            "description": "biases DuckDuckGo search results toward a specific country and language using a <country>-<language> code format"
-                        },
-                        "timelimit": {
-                            "type": "string",
-                            "description": "maximum number of return results"
-                        }
-                    },
-                    "required": ["query"],
                     "additionalProperties": false
                 }
             }

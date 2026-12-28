@@ -236,37 +236,14 @@ class ToolsAccess:
 				print(f"Unexpected search error: {e}")
 					
 		return [{"error": last_error or "No results returned."}]"""
-	
-	def speacial_read(self, path):
-		try:
-			requested_path = Path(path).resolve()
-			if requested_path.stat().st_size > self.MAX_FILE_SIZE:
-					return "[ERROR] File exceeds the 2 MB reading limit."
-
-			with open(requested_path, "r", encoding="utf-8") as f:
-				print("[DEBUG] Executing speacial read")
-				return f.read()
-			
-		except Exception as e:
-			return "[ERROR] Failed to read file: {}".format(e)
 
 	def list_speacial_tools(self) -> None:
 		return self.special_config["tools"]
 
-	def read_file(self, path, permission=False) -> str:
+	def read_file(self, path) -> str:
 
 		try:
 			requested_path = Path(path)
-
-			if permission:
-				path_split = os.path.split(requested_path)
-				permit = input(f"[Permission request] Diamond Nova has raised a permission request to read {path_split[1]} located in {path_split[0]}. Do you permit(Y|N): ").lower().strip()
-				if permit == "y":
-					print("[DEBUG] using special read!")
-					return self.speacial_read(requested_path)
-				else:
-					reason = input("Alright then, enter the reason for denial: ")
-					return f"[ERROR] Access denied: Diamond denied your request to read the file, reason: {reason}"
 
 			if not requested_path.is_absolute():
 				requested_path = BASE_DIR / requested_path
@@ -304,11 +281,11 @@ class ToolsAccess:
 			return "[ERROR] Failed to read file: {}".format(e)
 	
 
-	def list_directory(self, path="root") -> list: 
+	def list_directory(self, path=".") -> list: 
 		"""Lists the specified directory and returns. By default displays the Nova workspace"""
 		allowed_root = BASE_DIR.resolve()
 
-		if path == "root":
+		if path == ".":
 			return os.listdir(BASE_DIR.resolve())
 		
 		requested_path = Path(path).resolve()
@@ -320,7 +297,7 @@ class ToolsAccess:
 		if self.is_blocked(requested_path):
 			return "[ERROR] Access denied: restricted file or directory."
 
-		if not requested_path.is_file():
+		if not requested_path.is_dir():
 			return "[ERROR] Folder does not exist. User denied access, No permission granted"
 
 		return os.listdir(Path(path).resolve())
@@ -334,25 +311,6 @@ class ToolsAccess:
 				return "Success! Written entry to diary"
 		except Exception as e:
 			return f"[ERROR] Failed to write an entry {e}"
-
-	def execute_terminal(self, command: str, flags: list):
-		try:
-			#allowed = False
-			run = True
-			while run:
-				#if not allowed:
-					#return "Permission request sent. Waiting for user's approval!"
-				permit = input(f"Do you wish to allow Nova to run {command} with flags: {flags} (Y|N): ").lower().strip()
-				if permit == "y":
-					chain = ["title", "Nova-Execution", "&&", command].extend(flags)
-					result = subprocess.run(chain, check=True, text=True)
-					return result
-				else:
-					reason = input("Reason to cancel shell execution: ")
-					run=False
-					return f"[ERROR] Access denied: User denied approval. Reason: {reason}"
-		except Exception as e:
-			return f"[ERROR] Failed to execute shell command {e}"
 	
 	def execute(self, name, arguments):
 		call_id = str(uuid.uuid4())

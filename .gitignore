@@ -1,7 +1,7 @@
-__pycache__/ 
-test.py 
-test_pyaudio.py 
-*.geany 
+__pycache__/
+test.py
+test_pyaudio.py
+*.geany
 
 # Virtual environment
 nova/
@@ -13,8 +13,13 @@ db.sqlite3-journal
 # Wakatime
 .wakatime-project
 
-# vs workspace
+# VS Code workspace
 Nova-workspace.code-workspace
 
-# logs
-bin\logs\tool_call_history.jsonl
+# Tool audit logs (may contain project data)
+/bin/logs/*.jsonl
+
+# artifacts and projects
+artifacts/
+artifacts/projects
+artifacts/tasks

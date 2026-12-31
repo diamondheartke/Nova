@@ -1,5 +1,3 @@
-import subprocess
+derive = ["hello", "myName", "Is", "Diamond", "What about you?"]
 
-result=subprocess.run(["ls", "nova_ai"], check=True, text=True)
-
-print(result)
+print("Values are: {}".format(". ".join(derive)))
